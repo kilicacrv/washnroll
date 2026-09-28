@@ -189,6 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalPlanPrice = document.getElementById('modal-plan-price');
     const modalBaseTotal = document.getElementById('modal-base-total');
     const modalAddonsTotal = document.getElementById('modal-addons-total');
+    const modalVatTotal = document.getElementById('modal-vat-total');
     const modalGrandTotal = document.getElementById('modal-grand-total');
     const modalTotalsContainer = document.getElementById('modal-totals-container');
     
@@ -378,11 +379,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const updateTotals = () => {
       const addonsSum = selectedAddons.reduce((sum, item) => sum + item.price, 0);
-      const grandSum = currentPlanBasePrice + addonsSum;
+      const subtotal = currentPlanBasePrice + addonsSum;
+      const vat = subtotal * 0.05;
+      const grandSum = subtotal + vat;
 
       modalBaseTotal.textContent = `AED ${currentPlanBasePrice}`;
       modalAddonsTotal.textContent = `AED ${addonsSum}`;
-      modalGrandTotal.textContent = `AED ${grandSum}`;
+      modalVatTotal.textContent = `AED ${vat.toFixed(2)}`;
+      modalGrandTotal.textContent = `AED ${grandSum.toFixed(2)}`;
     };
 
     const openModal = (planId, planName) => {
@@ -458,7 +462,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const addonsSum = selectedAddons.reduce((sum, item) => sum + item.price, 0);
-      const grandSum = currentPlanBasePrice + addonsSum;
+      const subtotal = currentPlanBasePrice + addonsSum;
+      const vat = subtotal * 0.05;
+      const grandSum = subtotal + vat;
       
       // 1. Save to Supabase (if configured)
       let bookingId = null;
