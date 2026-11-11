@@ -464,7 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const addonsSum = selectedAddons.reduce((sum, item) => sum + item.price, 0);
       const subtotal = currentPlanBasePrice + addonsSum;
       const vat = subtotal * 0.05;
-      const grandSum = subtotal + vat;
+      const grandSum = Number((subtotal + vat).toFixed(2));
       
       // 1. Save to Supabase (if configured)
       let bookingId = null;
@@ -474,7 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
             plan_name: currentPlanName,
             vehicle_type: vehicleLabels[currentVehicleType],
             addons: selectedAddons.map(a => a.name),
-            grand_total: grandSum,
+            grand_total: Math.round(grandSum),
             selected_date: selectedDate,
             selected_time: selectedTime,
             customer_name: name,
