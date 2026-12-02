@@ -1865,18 +1865,71 @@ textarea.form-input {
   background-color: #fff;
 }
 
-.header-phone-icon {
+.header-phone-icon,
+.header-whatsapp-icon {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
 }
 
+.header-phone-mobile-label {
+  display: none;
+}
+
+.header-whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--white);
+  background-color: var(--green);
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+  border: 1.5px solid var(--green);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.header-whatsapp-link:hover {
+  background-color: #1ebe5a;
+  border-color: #1ebe5a;
+  transform: translateY(-1px);
+}
+
 @media (max-width: 768px) {
+  .logo-img {
+    height: 36px;
+  }
+  .header-cta-wrapper {
+    gap: 8px;
+  }
   .header-phone-text {
     display: none;
   }
-  .header-phone-link {
-    padding: 8px 10px;
+  .header-phone-mobile-label {
+    display: inline;
+  }
+  .header-phone-link,
+  .header-whatsapp-link {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
+  .hero-section {
+    padding-top: 96px;
+    padding-bottom: 48px;
+    min-height: auto;
+  }
+  .hero-title {
+    font-size: 2rem;
+    margin-bottom: 14px;
+  }
+  .hero-subtitle {
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+  .hero-buttons {
+    margin-bottom: 24px;
   }
 }
 

@@ -202,6 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const backBtn = document.getElementById('wizard-back-btn');
     const nextBtn = document.getElementById('wizard-next-btn');
     const confirmBtn = document.getElementById('confirm-booking-btn');
+    const confirmBtnDefaultHtml = confirmBtn ? confirmBtn.innerHTML : 'Pay Securely';
 
     const stepInd1 = document.getElementById('step-ind-1');
     const stepInd2 = document.getElementById('step-ind-2');
@@ -399,6 +400,10 @@ document.addEventListener('DOMContentLoaded', () => {
       currentStep = 1;
       selectedDate = '';
       selectedTime = '';
+      if (confirmBtn) {
+        confirmBtn.innerHTML = confirmBtnDefaultHtml;
+        confirmBtn.disabled = false;
+      }
       if (dateInput) dateInput.value = '';
       timeSlotBtns.forEach(b => b.classList.remove('active'));
       document.getElementById('booking-name').value = '';
@@ -451,6 +456,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     confirmBtn.addEventListener('click', async () => {
+      if (confirmBtn.disabled) return;
+
       const name = document.getElementById('booking-name').value.trim();
       const phone = document.getElementById('booking-phone').value.trim();
       const emirate = document.getElementById('booking-emirate').value;
@@ -461,18 +468,23 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = 'Submitting Booking...';
+
       const addonsSum = selectedAddons.reduce((sum, item) => sum + item.price, 0);
       const subtotal = currentPlanBasePrice + addonsSum;
       const vat = subtotal * 0.05;
       const grandSum = Number((subtotal + vat).toFixed(2));
+      const vehicleSize = vehicleLabels[currentVehicleType];
+      const serviceName = currentPlanName;
       
       // 1. Save to Supabase (if configured)
       let bookingId = null;
       if (supabase) {
         try {
           const { data, error } = await supabase.from('bookings').insert([{
-            plan_name: currentPlanName,
-            vehicle_type: vehicleLabels[currentVehicleType],
+            plan_name: serviceName,
+            vehicle_type: vehicleSize,
             addons: selectedAddons.map(a => a.name),
             grand_total: Math.round(grandSum),
             selected_date: selectedDate,
@@ -488,10 +500,18 @@ document.addEventListener('DOMContentLoaded', () => {
           if (error) throw error;
           bookingId = data[0].id;
           console.log("Booking saved to database!");
+
+          // Fire GTM booking_submitted event only after booking is successfully submitted (once per booking)
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'booking_submitted',
+            vehicle_size: vehicleSize,
+            service: serviceName
+          });
         } catch (e) {
           console.error("Error adding document: ", e);
           alert("Sistemde bir hata oluştu: Veritabanına bağlanılamadı (" + (e.message || "Bilinmeyen Hata") + "). Lütfen yöneticinizle iletişime geçin.");
-          confirmBtn.textContent = 'Confirm Booking';
+          confirmBtn.innerHTML = confirmBtnDefaultHtml;
           confirmBtn.disabled = false;
           return; // Stop execution, do not redirect to Stripe
         }
@@ -499,7 +519,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // 2. Redirect to Stripe Checkout
       confirmBtn.textContent = 'Redirecting to Payment...';
-      confirmBtn.disabled = true;
 
       try {
         const isSubscription = ['essential', 'premium', 'elite'].includes(currentPlanId);
@@ -508,11 +527,11 @@ document.addEventListener('DOMContentLoaded', () => {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            plan_name: currentPlanName,
+            plan_name: serviceName,
             grand_total: grandSum,
             booking_id: bookingId || 'manual-booking',
             customer_name: name,
-            vehicle_type: vehicleLabels[currentVehicleType],
+            vehicle_type: vehicleSize,
             is_subscription: isSubscription
           })
         });
@@ -522,11 +541,15 @@ document.addEventListener('DOMContentLoaded', () => {
           window.location.href = result.url;
         } else {
           alert('Could not initiate payment. Please contact us via WhatsApp.');
+          confirmBtn.innerHTML = confirmBtnDefaultHtml;
+          confirmBtn.disabled = false;
           closeModal();
         }
       } catch (err) {
         console.error('Checkout error:', err);
         alert('Could not initiate payment. Please contact us via WhatsApp.');
+        confirmBtn.innerHTML = confirmBtnDefaultHtml;
+        confirmBtn.disabled = false;
         closeModal();
       }
     });
