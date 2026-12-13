@@ -1,0 +1,507 @@
+/* Wash N Roll — Fast Mobile-First Ad Landing Pages */
+:root {
+  --navy: #002855;
+  --navy-dark: #001b3a;
+  --red: #E3000F;
+  --cyan: #00A9E0;
+  --green: #25D366;
+  --green-hover: #1ebe5a;
+  --bg: #F8FAFC;
+  --white: #FFFFFF;
+  --text: #1F2937;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --gold: #F59E0B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lp-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Simple Minimal Header: Logo only + Trust Pill */
+.lp-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.lp-header-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lp-logo-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.lp-logo {
+  height: 40px;
+  width: auto;
+  border-radius: 4px;
+}
+
+.lp-header-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: #F1F5F9;
+  border: 1px solid var(--border);
+  padding: 6px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.lp-header-rating .stars {
+  color: var(--gold);
+  letter-spacing: 0.5px;
+}
+
+/* Mobile-First Above-the-Fold Hero */
+.lp-hero {
+  position: relative;
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 28px 0 30px;
+  overflow: hidden;
+}
+
+.lp-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/hero_car_wash.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.28;
+  z-index: 0;
+}
+
+.lp-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(0, 40, 85, 0.94) 0%, rgba(0, 40, 85, 0.78) 65%, rgba(0, 27, 58, 0.88) 100%);
+  z-index: 1;
+}
+
+.lp-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.lp-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--white);
+  background: var(--red);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.lp-title {
+  font-size: 1.85rem;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.4px;
+  margin-bottom: 10px;
+}
+
+.lp-subtitle {
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 16px;
+  max-width: 580px;
+}
+
+.lp-price-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 18px;
+}
+
+.lp-price-pill strong {
+  color: #38BDF8;
+  font-weight: 900;
+}
+
+/* Primary Two-Button Stack — Always Visible Above the Fold on Mobile */
+.lp-cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 480px;
+}
+
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  border: 2px solid transparent;
+  text-align: center;
+}
+
+.lp-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.lp-btn-wa {
+  background: var(--green);
+  color: var(--white);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+}
+
+.lp-btn-wa:hover {
+  background: var(--green-hover);
+  transform: translateY(-1px);
+}
+
+.lp-btn-call {
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.lp-btn-call:hover {
+  background: #F1F5F9;
+  transform: translateY(-1px);
+}
+
+.lp-btn-call-dark {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.lp-btn-call-dark:hover {
+  background: var(--navy-dark);
+  transform: translateY(-1px);
+}
+
+.lp-hero-meta {
+  margin-top: 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Main Content Cards */
+.lp-main {
+  padding: 26px 0 36px;
+}
+
+.lp-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.lp-section-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  background: var(--red);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Points List */
+.lp-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lp-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lp-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0, 169, 224, 0.12);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.lp-check svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Extras / Pricing Rows */
+.lp-extras-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-extras-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #F1F5F9;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.lp-extras-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.lp-extras-price {
+  font-weight: 800;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+/* Monthly Plan Highlight Box */
+.lp-highlight-box {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lp-highlight-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--cyan);
+  display: block;
+}
+
+.lp-highlight-value {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+/* How It Works 3 Steps */
+.lp-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.lp-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.lp-step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lp-step p {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  padding-top: 3px;
+}
+
+/* Bottom CTA Card */
+.lp-bottom-cta {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.lp-bottom-cta h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.lp-bottom-cta p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.lp-bottom-cta .lp-cta-group {
+  margin: 0 auto;
+}
+
+/* Simple Dubai-Only Footer */
+.lp-footer {
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.82);
+  padding: 24px 0;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.lp-footer strong {
+  color: var(--white);
+}
+
+.lp-footer p + p {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.74rem;
+}
+
+/* Tablet & Desktop Enhancements */
+@media (min-width: 640px) {
+  .lp-logo {
+    height: 46px;
+  }
+
+  .lp-hero {
+    padding: 46px 0 48px;
+  }
+
+  .lp-title {
+    font-size: 2.5rem;
+  }
+
+  .lp-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .lp-cta-group {
+    flex-direction: row;
+    max-width: 640px;
+  }
+
+  .lp-btn {
+    width: auto;
+    flex: 1;
+    padding: 14px 20px;
+    white-space: nowrap;
+  }
+
+  .lp-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .lp-step {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lp-card {
+    padding: 28px 26px;
+  }
+}
