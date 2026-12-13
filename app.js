@@ -1,5 +1,6 @@
 
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+import { GOOGLE_REVIEWS } from './reviews-data.js?v=4'
 
 const supabaseUrl = 'https://fwdlzijqvcalwmibkdsk.supabase.co'
 const supabaseKey = 'sb_publishable_ATWyF8mF33kenQoVQvnejA_kQFfAveW'
@@ -208,20 +209,100 @@ document.addEventListener('DOMContentLoaded', () => {
     const stepInd2 = document.getElementById('step-ind-2');
     const stepInd3 = document.getElementById('step-ind-3');
     const stepLines = document.querySelectorAll('.step-line');
+    const wizardTitle = document.getElementById('wizard-title');
+    const wizardSubtitle = document.getElementById('wizard-subtitle');
+
+    // Availability / Same-Day WhatsApp Popup Elements
+    const availabilityModal = document.getElementById('availability-popup-modal');
+    const closeAvailabilityBtn = document.getElementById('close-availability-popup-btn');
+    const continueNextDayBtn = document.getElementById('continue-nextday-btn');
+    const openAvailabilityBtn = document.getElementById('open-availability-popup-btn');
+    const availabilityWaLink = document.getElementById('availability-wa-link');
+    const availabilityPlanPill = document.getElementById('availability-plan-pill');
 
     // Wizard Data
     let selectedDate = '';
     let selectedTime = '';
-    
-    // Set min date to today
+    let hasShownAvailabilityPopup = false;
+
+    const getLocalDateString = (daysOffset = 0) => {
+      const date = new Date();
+      date.setDate(date.getDate() + daysOffset);
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    };
+
+    const getMinBookingDate = () => getLocalDateString(1);
+
+    const openAvailabilityPopup = () => {
+      if (!availabilityModal) return;
+      const vehicleLabel = vehicleLabels[currentVehicleType] || 'Vehicle';
+
+      if (availabilityPlanPill) {
+        if (currentPlanName) {
+          availabilityPlanPill.textContent = `${currentPlanName} · ${vehicleLabel}`;
+          availabilityPlanPill.style.display = 'inline-flex';
+        } else {
+          availabilityPlanPill.style.display = 'none';
+        }
+      }
+
+      if (availabilityWaLink) {
+        const waText = currentPlanName
+          ? `Hi Wash N Roll! I would like to check same-day / live availability for ${currentPlanName} (${vehicleLabel}). (ref GADS)`
+          : `Hi Wash N Roll! I would like to check same-day / live booking availability. (ref GADS)`;
+        availabilityWaLink.href = `https://wa.me/971568300248?text=${encodeURIComponent(waText)}`;
+      }
+
+      availabilityModal.classList.add('active');
+    };
+
+    const closeAvailabilityPopup = () => {
+      if (!availabilityModal) return;
+      availabilityModal.classList.remove('active');
+    };
+
+    if (openAvailabilityBtn) {
+      openAvailabilityBtn.addEventListener('click', openAvailabilityPopup);
+    }
+    if (closeAvailabilityBtn) {
+      closeAvailabilityBtn.addEventListener('click', closeAvailabilityPopup);
+    }
+    if (continueNextDayBtn) {
+      continueNextDayBtn.addEventListener('click', closeAvailabilityPopup);
+    }
+    if (availabilityModal) {
+      availabilityModal.addEventListener('click', (e) => {
+        if (e.target === availabilityModal) closeAvailabilityPopup();
+      });
+    }
+
+    // Set earliest online booking date to tomorrow (next day)
     const dateInput = document.getElementById('booking-date');
     if (dateInput) {
-      const today = new Date().toISOString().split('T')[0];
-      dateInput.min = today;
+      dateInput.min = getMinBookingDate();
 
-      // Listen for date changes to check availability
+      // Listen for date changes to enforce next-day minimum and check availability
       dateInput.addEventListener('change', async (e) => {
-        selectedDate = e.target.value;
+        const pickedDate = e.target.value;
+        const minDate = getMinBookingDate();
+        dateInput.min = minDate;
+
+        if (pickedDate && pickedDate < minDate) {
+          dateInput.value = '';
+          selectedDate = '';
+          selectedTime = '';
+          timeSlotBtns.forEach(btn => {
+            btn.disabled = false;
+            btn.classList.remove('active');
+          });
+          openAvailabilityPopup();
+          return;
+        }
+
+        selectedDate = pickedDate;
         await checkAvailability(selectedDate);
       });
     }
@@ -297,6 +378,10 @@ document.addEventListener('DOMContentLoaded', () => {
         nextBtn.textContent = 'Next: Choose Time & Date';
         confirmBtn.style.display = 'none';
         modalTotalsContainer.style.display = 'flex';
+        if (wizardTitle) wizardTitle.textContent = 'Customize Your Plan';
+        if (wizardSubtitle) {
+          wizardSubtitle.innerHTML = `Select any optional add-ons for your <span id="modal-vehicle-display" style="font-weight: bold; color: var(--navy);">${vehicleLabels[currentVehicleType]}</span>.`;
+        }
       } else if (currentStep === 2) {
         step2.style.display = 'block';
         backBtn.style.display = 'block';
@@ -304,27 +389,47 @@ document.addEventListener('DOMContentLoaded', () => {
         nextBtn.textContent = 'Next: Service Address';
         confirmBtn.style.display = 'none';
         modalTotalsContainer.style.display = 'none';
+        if (wizardTitle) wizardTitle.textContent = 'Choose Date & Time';
+        if (wizardSubtitle) {
+          wizardSubtitle.textContent = 'Earliest online booking is next day · Working hours 8:00 AM – 5:00 PM.';
+        }
       } else if (currentStep === 3) {
         step3.style.display = 'block';
         backBtn.style.display = 'block';
         nextBtn.style.display = 'none';
         confirmBtn.style.display = 'flex';
         modalTotalsContainer.style.display = 'none';
+        if (wizardTitle) wizardTitle.textContent = 'Your Details & Location';
+        if (wizardSubtitle) {
+          wizardSubtitle.textContent = 'Enter your contact info and service address in the UAE.';
+        }
       }
     };
 
     nextBtn.addEventListener('click', () => {
       if (currentStep === 1) {
         currentStep = 2;
+        if (dateInput) dateInput.min = getMinBookingDate();
         updateWizardUI();
+        if (!hasShownAvailabilityPopup) {
+          hasShownAvailabilityPopup = true;
+          openAvailabilityPopup();
+        }
       } else if (currentStep === 2) {
         selectedDate = dateInput.value;
+        const minDate = getMinBookingDate();
         if (!selectedDate) {
-          alert('Please select a date.');
+          alert('Please select a date (tomorrow or later).');
+          return;
+        }
+        if (selectedDate < minDate) {
+          dateInput.value = '';
+          selectedDate = '';
+          openAvailabilityPopup();
           return;
         }
         if (!selectedTime) {
-          alert('Please select a time slot.');
+          alert('Please select a time slot between 8:00 AM and 5:00 PM.');
           return;
         }
         currentStep = 3;
@@ -400,12 +505,20 @@ document.addEventListener('DOMContentLoaded', () => {
       currentStep = 1;
       selectedDate = '';
       selectedTime = '';
+      hasShownAvailabilityPopup = false;
+      closeAvailabilityPopup();
       if (confirmBtn) {
         confirmBtn.innerHTML = confirmBtnDefaultHtml;
         confirmBtn.disabled = false;
       }
-      if (dateInput) dateInput.value = '';
-      timeSlotBtns.forEach(b => b.classList.remove('active'));
+      if (dateInput) {
+        dateInput.min = getMinBookingDate();
+        dateInput.value = '';
+      }
+      timeSlotBtns.forEach(b => {
+        b.disabled = false;
+        b.classList.remove('active');
+      });
       document.getElementById('booking-name').value = '';
       document.getElementById('booking-phone').value = '';
       document.getElementById('booking-emirate').value = '';
@@ -453,6 +566,15 @@ document.addEventListener('DOMContentLoaded', () => {
     closeBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (availabilityModal && availabilityModal.classList.contains('active')) {
+        closeAvailabilityPopup();
+      } else if (modal.classList.contains('active')) {
+        closeModal();
+      }
     });
 
     confirmBtn.addEventListener('click', async () => {
@@ -553,5 +675,209 @@ document.addEventListener('DOMContentLoaded', () => {
         closeModal();
       }
     });
+  }
+
+  // ==========================================
+  // 6. Google Reviews Section (All 38 Reviews)
+  // ==========================================
+  const reviewsGrid = document.getElementById('reviews-grid');
+  const reviewsFilters = document.getElementById('reviews-filters');
+  const reviewsShowingText = document.getElementById('reviews-showing-text');
+  const loadMoreBtn = document.getElementById('reviews-load-more-btn');
+  const showAllBtn = document.getElementById('reviews-show-all-btn');
+  const collapseBtn = document.getElementById('reviews-collapse-btn');
+
+  if (reviewsGrid && Array.isArray(GOOGLE_REVIEWS)) {
+    const avatarColors = ['#002855', '#00A9E0', '#E3000F', '#0F766E', '#7C3AED', '#B45309', '#1D4ED8', '#BE123C'];
+    const getInitialBatchSize = () => (window.innerWidth <= 640 ? 4 : 6);
+    const LOAD_MORE_STEP = 12;
+
+    let activeFilter = 'all';
+    let visibleCount = getInitialBatchSize();
+
+    const escapeHtml = (str) =>
+      String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    const getInitials = (name) => {
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return 'G';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    };
+
+    const getFilteredReviews = () => {
+      if (activeFilter === 'written') {
+        return GOOGLE_REVIEWS.filter(r => r.text && r.text.trim().length > 0);
+      }
+      if (activeFilter === 'local-guide') {
+        return GOOGLE_REVIEWS.filter(r => r.isLocalGuide);
+      }
+      return GOOGLE_REVIEWS;
+    };
+
+    // Update filter button counts dynamically so they always match the dataset
+    if (reviewsFilters) {
+      const allCount = GOOGLE_REVIEWS.length;
+      const writtenCount = GOOGLE_REVIEWS.filter(r => r.text && r.text.trim().length > 0).length;
+      const guideCount = GOOGLE_REVIEWS.filter(r => r.isLocalGuide).length;
+
+      const allBtn = reviewsFilters.querySelector('[data-filter="all"]');
+      const writtenBtn = reviewsFilters.querySelector('[data-filter="written"]');
+      const guideBtn = reviewsFilters.querySelector('[data-filter="local-guide"]');
+
+      if (allBtn) allBtn.textContent = `All Reviews (${allCount})`;
+      if (writtenBtn) writtenBtn.textContent = `Written Reviews (${writtenCount})`;
+      if (guideBtn) guideBtn.textContent = `Local Guides (${guideCount})`;
+    }
+
+    const googleGIconSvg = `
+      <svg class="review-google-badge" viewBox="0 0 24 24" aria-label="Verified on Google" role="img">
+        <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+        <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+        <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+        <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+      </svg>
+    `;
+
+    const createReviewCard = (review, idx) => {
+      const card = document.createElement('article');
+      card.className = 'review-card';
+
+      const color = avatarColors[(review.id - 1) % avatarColors.length];
+      const initials = escapeHtml(getInitials(review.author));
+      const author = escapeHtml(review.author);
+      const subtitle = escapeHtml(review.subtitle || 'Google Reviewer');
+      const dateText = escapeHtml(review.date || '');
+      const starsHtml = '★'.repeat(review.stars || 5);
+      const rawText = (review.text || '').trim();
+      const isLongText = rawText.length > 195;
+
+      const textHtml = rawText
+        ? `<p class="review-text${isLongText ? ' is-clamped' : ''}">${escapeHtml(rawText).replace(/\n+/g, '<br>')}</p>
+           ${isLongText ? '<button type="button" class="review-read-more-btn" aria-expanded="false">Read more</button>' : ''}`
+        : `<p class="review-text review-rating-only">Rated 5 out of 5 stars on Google.</p>`;
+
+      const tagsHtml = review.tags && review.tags.length
+        ? `<div class="review-tags">${review.tags.map(t => `<span class="review-tag">${escapeHtml(t)}</span>`).join('')}</div>`
+        : '';
+
+      card.innerHTML = `
+        <div class="review-card-header">
+          <div class="review-author-wrap">
+            <div class="review-avatar" style="background-color: ${color};">${initials}</div>
+            <div class="review-author-meta">
+              <h3 class="review-author-name">${author}</h3>
+              <span class="review-author-sub">${subtitle}</span>
+            </div>
+          </div>
+          ${googleGIconSvg}
+        </div>
+        <div class="review-rating-meta">
+          <span class="review-stars" aria-label="${review.stars || 5} out of 5 stars">${starsHtml}</span>
+          <span class="review-date">${dateText}</span>
+          ${review.isNew ? '<span class="review-new-pill">NEW</span>' : ''}
+        </div>
+        <div class="review-body">
+          ${textHtml}
+        </div>
+        ${tagsHtml}
+      `;
+
+      const readMoreBtn = card.querySelector('.review-read-more-btn');
+      if (readMoreBtn) {
+        const textEl = card.querySelector('.review-text');
+        readMoreBtn.addEventListener('click', () => {
+          const expanded = !textEl.classList.contains('is-clamped');
+          textEl.classList.toggle('is-clamped', expanded);
+          readMoreBtn.textContent = expanded ? 'Read more' : 'Show less';
+          readMoreBtn.setAttribute('aria-expanded', String(!expanded));
+        });
+      }
+
+      return card;
+    };
+
+    const renderReviews = () => {
+      const filtered = getFilteredReviews();
+      const total = filtered.length;
+      const shown = Math.min(visibleCount, total);
+
+      reviewsGrid.innerHTML = '';
+      filtered.slice(0, shown).forEach((review, idx) => {
+        reviewsGrid.appendChild(createReviewCard(review, idx));
+      });
+
+      if (reviewsShowingText) {
+        reviewsShowingText.textContent = `Showing ${shown} of ${total} Google reviews`;
+      }
+
+      const initialSize = getInitialBatchSize();
+      const hasMore = shown < total;
+
+      if (loadMoreBtn) {
+        loadMoreBtn.style.display = hasMore ? 'inline-flex' : 'none';
+        const remaining = total - shown;
+        const nextChunk = Math.min(LOAD_MORE_STEP, remaining);
+        loadMoreBtn.textContent = `Load ${nextChunk} More`;
+      }
+
+      if (showAllBtn) {
+        showAllBtn.style.display = hasMore ? 'inline-flex' : 'none';
+        showAllBtn.textContent = `Show All ${total} Reviews`;
+      }
+
+      if (collapseBtn) {
+        collapseBtn.style.display = shown > initialSize ? 'inline-flex' : 'none';
+      }
+    };
+
+    if (reviewsFilters) {
+      reviewsFilters.querySelectorAll('.review-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          visibleCount = getInitialBatchSize();
+
+          reviewsFilters.querySelectorAll('.review-filter-btn').forEach(b => {
+            const isSelected = b === btn;
+            b.classList.toggle('active', isSelected);
+            b.setAttribute('aria-selected', String(isSelected));
+          });
+
+          renderReviews();
+        });
+      });
+    }
+
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', () => {
+        visibleCount += LOAD_MORE_STEP;
+        renderReviews();
+      });
+    }
+
+    if (showAllBtn) {
+      showAllBtn.addEventListener('click', () => {
+        visibleCount = getFilteredReviews().length;
+        renderReviews();
+      });
+    }
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener('click', () => {
+        visibleCount = getInitialBatchSize();
+        renderReviews();
+        const reviewsSection = document.getElementById('reviews');
+        if (reviewsSection) {
+          reviewsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    renderReviews();
   }
 });

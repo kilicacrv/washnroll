@@ -7,6 +7,7 @@
   --navy: #002855;
   --red: #E3000F;
   --light-blue: #00A9E0;
+  --cyan: #00A9E0;
   --bg-gray: #F9FAFB;
   --white: #FFFFFF;
   --text-dark: #1F2937;
@@ -146,12 +147,14 @@ img {
   box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
 }
 
-.btn-blue {
+.btn-blue,
+.btn-navy {
   background-color: var(--navy);
   color: var(--white);
 }
 
-.btn-blue:hover {
+.btn-blue:hover,
+.btn-navy:hover {
   background-color: #001936;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 40, 85, 0.3);
@@ -1430,7 +1433,7 @@ img {
 /* Compact Mobile Table Optimization */
 @media (max-width: 768px) {
   .pricing-table-wrapper {
-    margin: 0 -15px 30px -15px;
+    margin: 0 0 30px 0;
     padding-bottom: 5px !important;
   }
   .pricing-table {
@@ -1973,5 +1976,690 @@ textarea.form-input {
     right: 16px;
     padding: 12px 16px;
     font-size: 0.8rem;
+  }
+}
+
+/* ==========================================
+   HERO TRUST BAR (GOOGLE RATING & HOURS)
+   ========================================== */
+.hero-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  animation: fadeInUp 1.3s ease-out;
+}
+
+.hero-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.hero-google-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.google-g-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background: var(--white);
+  border-radius: 50%;
+  padding: 2px;
+}
+
+.hero-rating-score {
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: var(--white);
+}
+
+.hero-stars {
+  color: #FACC15;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.hero-review-count {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.hero-hours-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--light-blue);
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   GOOGLE REVIEWS SECTION
+   ========================================== */
+.reviews-section {
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  border-top: 1px solid #eef2f7;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.reviews-summary-card {
+  background: var(--white);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.reviews-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.reviews-google-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.google-g-icon-lg {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.reviews-brand-title {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.reviews-brand-sub {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.reviews-score-block {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 24px;
+  border-left: 1px solid #e2e8f0;
+}
+
+.reviews-score-number {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.reviews-score-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reviews-stars-row {
+  color: #F59E0B;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.reviews-total-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.reviews-google-btn {
+  padding: 12px 22px;
+  font-size: 0.82rem;
+}
+
+/* Filter Pills */
+.reviews-filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.review-filter-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--white);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.review-filter-btn:hover {
+  border-color: var(--navy);
+  background: #f8fafc;
+}
+
+.review-filter-btn.active {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+  box-shadow: 0 4px 10px rgba(0, 40, 85, 0.2);
+}
+
+/* Reviews Grid */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 992px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.review-card {
+  background: var(--white);
+  border: 1px solid #e5e7eb;
+  border-radius: var(--border-radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.review-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(0, 169, 224, 0.3);
+}
+
+.review-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review-author-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.review-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--white);
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.review-author-meta {
+  min-width: 0;
+}
+
+.review-author-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.review-author-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.review-google-badge {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.review-rating-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.review-stars {
+  color: #F59E0B;
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+  line-height: 1;
+}
+
+.review-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.review-new-pill {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.review-body {
+  flex: 1;
+}
+
+.review-text {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text-dark);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.review-text.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.review-text.review-rating-only {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.82rem;
+}
+
+.review-read-more-btn {
+  margin-top: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--light-blue);
+  cursor: pointer;
+}
+
+.review-read-more-btn:hover {
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+.review-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.review-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.reviews-footer-controls {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.reviews-showing-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.reviews-action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================
+   BOOKING NOTICE & WHATSAPP AVAILABILITY POPUP
+   ========================================== */
+.section-title-hint {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.booking-notice-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-notice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+  color: #14532d;
+  line-height: 1.4;
+}
+
+.booking-notice-text strong {
+  font-weight: 800;
+  color: #166534;
+}
+
+.availability-wa-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--green);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.availability-wa-trigger:hover {
+  background-color: #1ebe5a;
+  transform: translateY(-1px);
+}
+
+/* Dedicated Availability WhatsApp Popup */
+.availability-modal-overlay {
+  z-index: 10050;
+  padding: 16px;
+}
+
+.availability-modal-card {
+  background: var(--white);
+  width: 100%;
+  max-width: 430px;
+  border-radius: 20px;
+  padding: 32px 26px 26px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 24px 50px rgba(0, 40, 85, 0.28);
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.25s ease;
+}
+
+.availability-modal-overlay.active .availability-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.availability-popup-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, 0.14);
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.availability-popup-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.availability-popup-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--navy);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.availability-popup-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.availability-popup-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.availability-popup-desc strong {
+  color: var(--navy);
+}
+
+.availability-plan-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-gray);
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 18px;
+}
+
+.availability-popup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.availability-popup-actions .btn {
+  padding: 13px 18px;
+  font-size: 0.82rem;
+}
+
+.contact-hours {
+  cursor: default;
+}
+
+.contact-hours:hover {
+  color: inherit;
+}
+
+/* ==========================================
+   MOBILE OPTIMIZATION POLISH
+   ========================================== */
+@media (max-width: 768px) {
+  .hero-trust-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .hero-trust-pill {
+    font-size: 0.8rem;
+    padding: 8px 14px;
+  }
+
+  .reviews-summary-card {
+    padding: 20px 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .reviews-summary-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .reviews-score-block {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 12px;
+    border-top: 1px solid #eef2f7;
+    width: 100%;
+  }
+
+  .reviews-summary-actions,
+  .reviews-google-btn {
+    width: 100%;
+  }
+
+  .reviews-filters {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .reviews-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .review-filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 0.76rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .section-desc {
+    font-size: 0.95rem;
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Keep availability popup centered even when checkout modal is a bottom sheet */
+  .availability-modal-overlay {
+    align-items: center;
+  }
+
+  .availability-modal-card {
+    padding: 28px 20px 22px;
+  }
+
+  .availability-popup-title {
+    font-size: 1.12rem;
+  }
+
+  .availability-popup-desc {
+    font-size: 0.84rem;
+  }
+
+  .reviews-action-buttons {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .reviews-action-buttons .btn {
+    width: 100%;
+  }
+
+  .pricing-tabs {
+    max-width: 100%;
+    padding: 4px;
+  }
+
+  .tab-btn {
+    padding: 8px 10px;
+    font-size: 0.7rem;
+  }
+
+  .tab-icon {
+    width: 48px;
+    height: 24px;
+  }
+
+  .site-footer {
+    padding-bottom: 112px;
   }
 }
